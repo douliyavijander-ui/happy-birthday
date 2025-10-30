@@ -1,0 +1,298 @@
+/* Basic Reset aur Font Set-up */
+body {
+    font-family: 'Comic Sans MS', cursive, sans-serif; /* Thoda playful font */
+    margin: 0;
+    padding: 0;
+    background-color: #fce4ec; /* Light Pink Background */
+    color: #333;
+    line-height: 1.6;
+}
+
+.instagram-button {
+    display: inline-block;
+    padding: 12px 25px;
+    background: linear-gradient(45deg, #f09433 0%,#e6683c 25%, #dc2743 50% ,#cc2366 75% , #bc1888 100% );
+    color: white;
+    text-decoration: none;
+    font-size: 1.2em;
+    font-weight: bold;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, 
+    box-shadow 0.3s ease;
+}
+.instagram-button:hover{
+    transform: translateY(-3px);
+    scale: (1.02);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+
+}
+header {
+    background-color: #ff80ab; /* Brighter Pink Header */
+    color: white;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    font-size: 2.8em;
+    margin-bottom: 5px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.subtitle {
+    font-style: italic;
+    opacity: 0.9;
+    font-size: 1.1em;
+}
+
+/* Animated Cake Styling */
+.cake-container {
+    text-align: center;
+    margin: 30px auto;
+    position: relative;
+    width: 250px;
+}
+
+.cake {
+    width: 200px;
+    height: 100px;
+    background-color: #8b2b0e; /* Dark Orange Cake base */
+    border-radius: 100px / 40px;
+    position: relative;
+    margin: 0 auto;
+    box-shadow: 0 5px 0 #bf360c, 0 10px 0 #a13009, 0 15px 0 #852807;
+    animation: bounce 2s infinite alternate ease-in-out; /* Cake animation */
+}
+
+.cake::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    left: 0;
+    width: 100%;
+    height: 30px;
+    background-color: #9c2703; /* Icing */
+    border-radius: 100px / 30px;
+    box-shadow: 0 5px 0 #ffab91;
+}
+
+.candle {
+    position: absolute;
+    width: 8px;
+    height: 30px;
+    background-color: #584c12; /* Yellow candle */
+    border-radius: 2px;
+    top: -55px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: flicker 1.5s infinite alternate ease-in-out; /* Candle flicker */
+}
+
+.candle:nth-child(1) { left: 30%; animation-delay: 0s; }
+.candle:nth-child(2) { left: 40%; animation-delay: 0.2s; }
+.candle:nth-child(3) { left: 50%; animation-delay: 0.4s; }
+.candle:nth-child(4) { left: 60%; animation-delay: 0.6s; }
+.candle:nth-child(5) { left: 70%; animation-delay: 0.8s; }
+.candle:nth-child(6) { left: 80%; animation-delay: 1s; }
+
+
+.candle::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 12px;
+    background-color: #ffeb3b; /* Flame color */
+    border-radius: 50%;
+    box-shadow: 0 0 5px #ffeb3b, 0 0 10px #ffc107;
+    animation: flame-pulse 0.5s infinite alternate ease-in-out; /* Flame pulse */
+}
+
+.cake-message {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #e91e63;
+    margin-top: 20px;
+    animation: text-pop 1s infinite alternate ease-in-out; /* Text animation */
+}
+
+/* Keyframe Animations for Cake */
+@keyframes bounce {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-10px); }
+}
+
+@keyframes flicker {
+    0%, 100% { background-color: #fdd835; }
+    50% { background-color: #ffb300; }
+}
+
+@keyframes flame-pulse {
+    0% { transform: translateX(-50%) scale(1); opacity: 1; }
+    50% { transform: translateX(-50%) scale(1.1); opacity: 0.8; }
+    100% { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+@keyframes text-pop {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.05); }
+}
+
+
+/* Photo Gallery (Automatic Slider) */
+.photo-gallery {
+    position: relative;
+    max-width: 700px;
+    margin: 30px auto;
+    overflow: hidden; /* Important for hiding extra slides */
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    background-color: white;
+}
+
+.slider-container {
+    display: flex;
+    transition: transform 0.5s ease-in-out; /* Smooth slide transition */
+    position: relative; /* For absolute positioning of slides */
+    height: 400px; /* Fixed height for the slider */
+}
+
+.slide-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Maintain aspect ratio and cover space */
+    position: absolute; /* Stack photos */
+    opacity: 0; /* Hide by default */
+    transition: opacity 1s ease-in-out; /* Fade transition for photos */
+}
+
+.slide-photo.active {
+    opacity: 1; /* Show active photo */
+}
+
+.photo-caption {
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 10px;
+    text-align: center;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    font-size: 1.1em;
+    font-style: italic;
+}
+
+
+/* Wishes Section Styling */
+.wishes-section {
+    padding: 20px;
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+.wishes-section h2 {
+    text-align: center;
+    color: #d81b60;
+    margin-bottom: 25px;
+    border-bottom: 3px dashed #f34780;
+    padding-bottom: 10px;
+    font-size: 2em;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.note-box {
+    background-color: white;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border-left: 5px solid #c0466f;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.note-box h3 {
+    color: #e91e63;
+    margin-top: 0;
+    font-size: 1.4em;
+}
+
+/* Footer */
+footer {
+    background-color: #ff80ab;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+    font-size: 1.1em;
+}
+
+/* Responsive Design (Mobile aur Tablet ke liye) */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.2em;
+    }
+    .cake-container {
+        width: 200px;
+    }
+    .cake {
+        width: 160px;
+        height: 80px;
+    }
+    .cake::before {
+        top: -25px;
+        height: 25px;
+    }
+    .candle {
+        height: 25px;
+        top: -45px;
+    }
+    .cake-message {
+        font-size: 1.5em;
+    }
+    .photo-gallery {
+        max-width: 95%;
+        margin: 20px auto;
+    }
+    .slider-container {
+        height: 300px;
+    }
+    .wishes-section {
+        padding: 15px;
+    }
+    .wishes-section h2 {
+        font-size: 1.7em;
+    }
+    .note-box {
+        padding: 12px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.8em;
+    }
+    .slider-container {
+        height: 250px;
+    }
+    .cake-container {
+        width: 160px;
+    }
+    .cake {
+        width: 130px;
+        height: 70px;
+    }
+    .cake::before {
+        top: -20px;
+        height: 20px;
+    }
+    .candle {
+        height: 20px;
+        top: -40px;
+    }
+    .cake-message {
+        font-size: 1.3em;
+    }
+}

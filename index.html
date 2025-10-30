@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Nehal! 🎉</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+ <div class="instagram-button-container">
+    <a class=instagram-button href="https://www.instagram.com/nehal___solanki___?igsh=Mmt0Y3A0d3RkaWJs/?user=nehal___solanki___&text=%20happy%20birthday%20Nehal">Click  for massage  </a>
+ </div>
+
+        <h1>🎂 Happy Birthday Chudail! ❤️</h1>
+        <p class="subtitle">Aapke liye kuch khaas wishes...</p>
+    </header>
+
+    <div class="cake-container">
+        <div class="cake">
+            <div class="candle"></div>
+            <div class="candle"></div>
+            <div class="candle"></div>
+            <div class="candle"></div>
+            <div class="candle"></div>
+            <div class="candle"></div>
+        </div>
+        <p class="cake-message">Happy Birthday Sister !</p>
+    </div>
+
+    <div class="photo-gallery">
+        <div class="slider-container">
+            <img src="nehu1.jpeg" alt="Nehal Photo 1" class="slide-photo active" />
+            <img src="nehu2.jpeg" alt="Nehal Photo 2" class="slide-photo" />
+            <img src="nehu3.jpeg" alt="Nehal Photo 3" class="slide-photo" />
+            <img src="nehu4.jpeg" alt="Nehal Photo 4" class="slide-photo" />
+            <img src="nehu5.jpeg" alt="Nehal Photo 5" class="slide-photo" />
+            <img src="nehu66.jpeg" alt="Nehal Photo 6" class="slide-photo" />
+            <img src="nehu6.jpeg" alt="Nehal Photo 7" class="slide-photo" />
+            <img src="nehu8.jpeg" alt="Nehal Photo 8" class="slide-photo" />
+            <img src="nehu9.jpeg" alt="Nehal Photo 9" class="slide-photo" />
+            <img src="nehu10.jpeg" alt="Nehal Photo 10" class="slide-photo" />
+            
+        </div>
+        <div class="photo-caption">
+            <p id="current-caption">"Yahan photos ke captions badalte rahenge"</p>
+        </div>
+    </div>
+
+    <section class="wishes-section">
+        <h2>✨Notes for My Sister ✨</h2>
+        <div class="note-box">
+            <h3>Pyaari Behen,</h3>
+            <p>🎂 
+"To my dearest sister , wishing you the happiest of birthdays! You're not just a sibling, but my best friend, my confidante, and my constant source of strength and joy. Your laughter lights up our home, and your presence makes every moment special. I pray that your life is forever filled with immense happiness, good health, and great success. May all your dreams come true this year and always. I love you, sister! Have a truly magnificent day." ❤️</p>
+        </div>
+        <div class="note-box">
+            <h3>Yaadein...</h3>
+            <p>Bachpan ke woh din, jab hum dono milkar masti karte the, woh pal main kabhi nahi bhool sakta/sakti. *[Apna koi khaas memory/yaadgaar pal yahan likhein]* Woh din aaj bhi yaad karke bahut khushi hoti hai.</p>
+        </div>
+        <div class="note-box">
+            <h3>Future ki Wishes</h3>
+            <p>🌠 Future Wishes for Nehal
+"As you step into another beautiful year, I wish you a future that is even brighter than you can imagine. May you have the courage to chase your biggest dreams, the wisdom to make the right choices, and the resilience to overcome every obstacle. I pray that your career path is filled with tremendous success, joy, and fulfillment. Always remember how much you are loved, and know that your family will be your biggest cheerleader in every new adventure. May you find true happiness and endless prosperity. Go shine, Nehal! We believe in you." Happy Birthday once again!</p>
+        </div>
+        </section>
+
+    <footer>
+        <p>Made By Vijander Douliya  ❤️</p>
+    </footer>
+
+    <script>
+        // JavaScript for Automatic Photo Slider
+        const slides = document.querySelectorAll('.slide-photo');
+        const captionElement = document.getElementById('current-caption');
+        let currentSlide = 0;
+
+        const photoCaptions = [
+            "Tabarrrrrrrrrrr .",
+            "First Pic .",
+            "Dipawali (2025).",
+            "Hamari  shaan.",
+            "Har pal mein khushi.",
+            "Filter Paglu .",
+            "Rajsthani .",
+            "Sabse pyari behen.",
+            "Janamdin mubarak ho!",
+            " Chudail 👻👻!"
+        ]; // Yahan apni 10 photos ke liye captions likhein
+
+        function showSlide(n) {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === n) {
+                    slide.classList.add('active');
+                }
+            });
+            captionElement.textContent = photoCaptions[n];
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        // Har 3 seconds mein slide change hoga (3000 milliseconds)
+        setInterval(nextSlide, 4000);
+
+        // Initial display
+        showSlide(currentSlide);
+    </script>
+
+</body>
+</html>
